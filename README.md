@@ -33,9 +33,9 @@ Google Play, the website APK and GitHub releases can be on different versions. T
 
 ### Practice reading a screen
 
-Open the [two sample lines](https://gethandyai.app/#reading-practice) on a screen you are comfortable sharing. With Handy AI configured, say or type **“Read the text on this screen.”** Check if it reads the first practice line, **The train leaves at 9:20.** Turn on voice replies if you want to hear the answer.
+With included steps available, open the [two sample lines](https://gethandyai.app/#reading-practice) on a screen you are comfortable sharing. Say or type **“Read the text on this screen.”** Check if it reads the first practice line, **The train leaves at 9:20.** Turn on voice replies if you want to hear the answer.
 
-On a later day, repeat the task with the second line, **Bring the blue notebook.** You can report whether either read worked in [Issues](https://github.com/fainir/handy-ai/issues). A yes or no is enough. Leave screenshots, screen content and keys out of the report.
+On a later day with included steps available, repeat the task with the second line, **Bring the blue notebook.** If included steps are unavailable, [watch the walkthrough](https://gethandyai.app/#first-task-walkthrough) and follow along without starting a task. You can report whether either read worked in [Issues](https://github.com/fainir/handy-ai/issues). A yes or no is enough. Leave screenshots, screen content and keys out of the report.
 
 ### Plan a repeatable Android task
 
