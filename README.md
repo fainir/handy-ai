@@ -24,12 +24,18 @@ You need an Android 11+ phone. For personal-key mode, use an [Anthropic API key]
 
 1. **Install** from [Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone), or download the [signed website APK](https://gethandyai.app/HandyAI.apk) and open it. Your browser will ask you to allow installs from it once.
 2. **Choose how to use Claude.** If offered, select **Try included Claude** and review the screen-sharing disclosure. To use your own key, open Handy AI, paste the key into the bar at the bottom and tap **Save key**. If pasting a long key is hard (for example with a screen reader), use **Settings > Set up via computer** instead: the phone shows a 6-character code (and speaks it if voice is on), and you paste the key on [gethandyai.app/setup](https://gethandyai.app/setup) on your computer.
-3. **Give a task.** Type or tap the mic, for example *"Open the camera and take a picture"*.
+3. **Give a task.** Say or type **“Read the text on this screen.”** If **Use screen-reading example** appears, it fills in the prompt for you.
 4. **Turn on the accessibility service** when asked (first task only): Android **Settings > Accessibility > Handy AI > On** (on some phones Handy AI is under *Installed apps* or *Downloaded apps*). Come back and the task starts by itself.
    - If the switch is greyed out with "Restricted setting" (Android 13+ with a downloaded APK), open **Settings > Apps > Handy AI > ⋮ > Allow restricted settings** and try again.
 5. **Watch it work.** Each step is shown in the chat (and spoken if voice is on). Tap the stop button to cancel at any time.
 
 Google Play, the website APK and GitHub releases can be on different versions. To use the version in this repository, [build from source](#build-from-source).
+
+### Practice reading a screen
+
+Open the [two sample lines](https://gethandyai.app/#reading-practice) on a screen you are comfortable sharing. With Handy AI configured, say or type **“Read the text on this screen.”** Check if it reads the first practice line, **The train leaves at 9:20.** Turn on voice replies if you want to hear the answer.
+
+On a later day, repeat the task with the second line, **Bring the blue notebook.** You can report whether either read worked in [Issues](https://github.com/fainir/handy-ai/issues). A yes or no is enough. Leave screenshots, screen content and keys out of the report.
 
 ### Plan a repeatable Android task
 
