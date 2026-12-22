@@ -375,9 +375,9 @@
             detail = j.detail || detail;
           } catch (_) {}
           if (res.status === 404) {
-            show('That setup code isn’t valid or has expired. Tap "Set up via computer" on your phone again to get a fresh code.', true);
+            show('That setup code isn’t valid or has expired. Choose "Set up via computer (voice-first)" again in Handy AI to get a fresh code.', true);
           } else if (res.status === 409) {
-            show('This code already has a key. Tap "Set up via computer" on your phone for a fresh code.', true);
+            show('This code already has a key. Choose "Set up via computer (voice-first)" again in Handy AI to get a fresh code.', true);
           } else {
             show('Couldn’t send: ' + detail, true);
           }
