@@ -4,16 +4,21 @@
     const PATHS = new Set(['/']);
     const EVENTS = new Set([
         'play_clicked', 'apk_clicked', 'first_task_guide_clicked', 'beta_install_guide_clicked',
-        'github_workflow_review_viewed', 'github_workflow_review_clicked',
+        'github_workflow_review_viewed', 'github_workflow_review_clicked', 'openapk_practice_viewed',
     ]);
     const githubWorkflowTags = {
         utm_source: 'github', utm_medium: 'readme', utm_campaign: 'android-workflow-review',
     };
     const query = new URLSearchParams(location.search);
-    const fromGithubWorkflow = Object.entries(githubWorkflowTags).every(([key, expected]) => {
+    const matchesTags = tags => Object.entries(tags).every(([key, expected]) => {
         const values = query.getAll(key);
         return values.length === 1 && values[0] === expected;
     });
+    const fromGithubWorkflow = matchesTags(githubWorkflowTags);
+    const fromOpenApkPractice = location.pathname === '/' && location.hash === '#reading-practice' &&
+        [...query].length === 3 && matchesTags({
+            utm_source: 'github', utm_medium: 'readme', utm_campaign: 'openapk-reading-practice',
+        });
     const config = window.SiteAnalyticsConfig || {};
     const ga = /^G-[A-Z0-9]+$/.test(config.gaId || '') ? config.gaId : '';
     const token = /^[a-f0-9]{32}$/i.test(config.mixpanelToken || '') ? config.mixpanelToken : '';
@@ -105,11 +110,13 @@
             if (ga) window.gtag('event', 'page_view', safePage());
             mixpanel('page_view');
             analytics.track('github_workflow_review_viewed');
+            analytics.track('openapk_practice_viewed');
         }
     }
     const analytics = { track(event) {
         if (!active || !permitted() || !EVENTS.has(event)) return;
         if (event.startsWith('github_workflow_review_') && !fromGithubWorkflow) return;
+        if (event === 'openapk_practice_viewed' && !fromOpenApkPractice) return;
         if (ga && window.gtag) window.gtag('event', event, safePage());
         mixpanel(event); if (betterloopReady) window.Betterloop?.track?.(event);
     } };
