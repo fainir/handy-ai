@@ -8,6 +8,8 @@ An Android app that does tasks on your phone for you: say or type what you want,
 
 **[Install from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone)** · [Setup and first task](#quick-start) · [Watch the first-task walkthrough](https://gethandyai.app/#first-task-walkthrough)
 
+If you installed Handy AI from OpenAPK, try [the two screen-reading samples](https://gethandyai.app/?utm_source=github&utm_medium=readme&utm_campaign=openapk-reading-practice#reading-practice). Read the first line now and try the second on a later day.
+
 You need Android 11 or later and accessibility permission. If your build offers included Claude, you can try 10 model steps per Android profile. Otherwise, or when those steps run out, add your own Anthropic API key. Anthropic bills personal-key usage.
 
 Phones assume you can see the screen and hit small targets. A screen reader tells you what is there, but a five-screen task like "message Sarah that I'm running late" is still dozens of precise gestures. Handy AI turns the sentence into those gestures, can read every step aloud, and stops when you tell it to.
