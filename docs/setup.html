@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up your Handy AI key — gethandyai.app</title>
-<meta name="description" content="Paste your Anthropic API key here. It will be sent securely to your phone, one-time, and never stored on our servers.">
+<meta name="description" content="Use the one-time code from Handy AI to transfer your Anthropic API key from a computer to your phone.">
 <meta name="theme-color" content="#F4E9D4">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +18,9 @@
     --ink-2: #3A3530;
     --muted: #5A544C;
     --border: #D4C6A8;
-    --danger: #B83A2C;
-    --success: #2C7A4A;
+    --field-border: #887559;
+    --danger: #983527;
+    --success: #20643C;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -32,11 +33,6 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-  }
-  @media (prefers-contrast: more) {
-    body { background: #fff; color: #000; }
-    form { background: #fff; border: 2px solid #000; }
-    input[type="text"], input[type="password"] { border: 2px solid #000; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -142,7 +138,7 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 15px;
     padding: 14px 16px;
-    border: 2px solid var(--border);
+    border: 2px solid var(--field-border);
     border-radius: 10px;
     background: var(--cream);
     color: var(--ink);
@@ -187,7 +183,7 @@
     color: var(--success);
   }
   .steps {
-    margin-top: 32px;
+    margin-bottom: 24px;
     list-style: none;
     counter-reset: step;
   }
@@ -218,12 +214,18 @@
     text-underline-offset: 3px;
   }
   .external-link:hover { text-decoration-color: var(--ink); }
+  .setup-next { margin-top: 24px; color: var(--ink-2); }
   footer {
     border-top: 1px solid var(--border);
     padding: 24px 0;
     font-size: 13px;
     color: var(--muted);
     text-align: center;
+  }
+  @media (prefers-contrast: more) {
+    body { background: #fff; color: #000; }
+    form { background: #fff; border: 2px solid #000; }
+    input[type="text"], input[type="password"] { border-color: #000; }
   }
 </style>
 </head>
@@ -240,16 +242,21 @@
     <main id="main">
       <h1>Set up your Handy AI key</h1>
       <p class="lead">
-        Paste your Anthropic API key below. It will be sent to your phone once,
-        and never stored on our servers.
+        Use your computer to enter a personal Anthropic API key. You can also enter it directly in the Handy AI app.
       </p>
+
+      <ol class="steps" aria-label="Setup steps" role="list">
+        <li>In the Handy AI app, open <strong>Settings</strong> and choose <strong>Set up via computer (voice-first)</strong>. Keep that screen open.</li>
+        <li>Enter the six-character code shown on your phone. To hear it again, use <strong>Read code aloud again</strong>. TalkBack announces this button as <strong>Repeat the spoken setup code aloud</strong>.</li>
+        <li>Paste your Anthropic API key and choose <strong>Send key to my phone</strong>.</li>
+      </ol>
 
       <div class="code-display" aria-live="polite">
         <div class="code-label">Setup code from your phone</div>
         <div class="code-value" id="codeValue">______</div>
       </div>
 
-      <form id="setupForm" novalidate>
+      <form id="setupForm" method="post" novalidate>
         <label for="codeInput">Setup code</label>
         <input
           type="text"
@@ -277,27 +284,22 @@
           aria-describedby="keyHint"
           required>
         <p class="hint" id="keyHint">
-          Starts with <code>sk-ant-</code>. Get one at
+          Starts with <code>sk-ant-</code>.
           <a class="external-link" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">
-            console.anthropic.com
-          </a>
-          ($5 free credit on first signup).
+            Create a key in Claude Console</a>.
+          Personal-key tasks use your Claude Console API balance.
+          <a class="external-link" href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" target="_blank" rel="noopener">How Anthropic bills API usage</a>.
         </p>
 
-        <button type="submit" id="submitButton">
+        <button type="submit" id="submitButton" disabled>
           Send key to my phone
         </button>
+        <p class="hint" id="setupFallback">Enable JavaScript to transfer the key, or enter it directly in Handy AI on your phone.</p>
 
         <div id="status" class="status" role="status" aria-live="polite" hidden></div>
       </form>
 
-      <ol class="steps" aria-label="Setup steps">
-        <li>Open Handy AI on your phone and tap "Set up via computer".</li>
-        <li>Your phone will speak a 6-character code aloud.</li>
-        <li>Type the code into the box above on this page.</li>
-        <li>Paste your Anthropic API key.</li>
-        <li>Tap "Send key to my phone". Your phone will confirm receipt out loud.</li>
-      </ol>
+      <p class="setup-next">After Handy AI confirms receipt on your phone, <a class="external-link" href="/#first-task-walkthrough">try the first screen-reading task</a>.</p>
     </main>
 
     <footer>
@@ -365,7 +367,7 @@
           body: JSON.stringify({ code, apiKey }),
         });
         if (res.ok) {
-          show('Key sent to your phone. Your phone will confirm out loud in a few seconds. You can close this window.', false);
+          show('Transfer started. Keep Handy AI open until your phone confirms it received the key.', false);
           button.textContent = 'Sent';
         } else {
           let detail = 'Unknown error.';
@@ -374,9 +376,9 @@
             detail = j.detail || detail;
           } catch (_) {}
           if (res.status === 404) {
-            show('That setup code isn’t valid or has expired. Tap "Set up via computer" on your phone again to get a fresh code.', true);
+            show('That setup code isn’t valid or has expired. Choose "Set up via computer (voice-first)" again in Handy AI to get a fresh code.', true);
           } else if (res.status === 409) {
-            show('This code already has a key. Tap "Set up via computer" on your phone for a fresh code.', true);
+            show('This code already has a key. Choose "Set up via computer (voice-first)" again in Handy AI to get a fresh code.', true);
           } else {
             show('Couldn’t send: ' + detail, true);
           }
@@ -389,6 +391,8 @@
         button.textContent = 'Send key to my phone';
       }
     });
+    button.disabled = false;
+    document.getElementById('setupFallback').hidden = true;
   </script>
 </body>
 </html>
