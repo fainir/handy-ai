@@ -18,8 +18,9 @@
     --ink-2: #3A3530;
     --muted: #5A544C;
     --border: #D4C6A8;
-    --danger: #B83A2C;
-    --success: #2C7A4A;
+    --field-border: #887559;
+    --danger: #983527;
+    --success: #20643C;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -32,11 +33,6 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-  }
-  @media (prefers-contrast: more) {
-    body { background: #fff; color: #000; }
-    form { background: #fff; border: 2px solid #000; }
-    input[type="text"], input[type="password"] { border: 2px solid #000; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -142,7 +138,7 @@
     font-family: 'JetBrains Mono', ui-monospace, monospace;
     font-size: 15px;
     padding: 14px 16px;
-    border: 2px solid var(--border);
+    border: 2px solid var(--field-border);
     border-radius: 10px;
     background: var(--cream);
     color: var(--ink);
@@ -225,6 +221,11 @@
     font-size: 13px;
     color: var(--muted);
     text-align: center;
+  }
+  @media (prefers-contrast: more) {
+    body { background: #fff; color: #000; }
+    form { background: #fff; border: 2px solid #000; }
+    input[type="text"], input[type="password"] { border-color: #000; }
   }
 </style>
 </head>
