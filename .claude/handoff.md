@@ -26,7 +26,7 @@ Root cause confirmed from the device crash log: `SecurityException: ... android.
 3. **Optional polish (not blocking):** the 2 Play warnings (no deobfuscation mapping / no native debug symbols) are benign; upload mapping+symbols later for readable crash reports.
 
 ## KEY FACTS / GOTCHAS (save hours)
-- **Play Console account**: `welcometothebestplace@gmail.com` -> developer **"Sumbli"**, account ID `6923776120794608074`, app ID `4972553077583466059`. (The `fainir2006@gmail.com` Play accounts "Nir Fainshtein" + "Uniget" are BOTH CLOSED for inactivity — don't use them.)
+- **Play Console account**: the owner's Play login (address and account ID are in a private note on the owner's Mac, `~/.agents/private/handy-ai-play-console.md`) -> developer **"Sumbli"**, app ID `4972553077583466059`. (The `fainir2006@gmail.com` Play accounts "Nir Fainshtein" + "Uniget" are BOTH CLOSED for inactivity — don't use them.)
 - **Build**: needs Java 21. `JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home ./gradlew bundleRelease` (AAB) or `assembleRelease` (APK). Keystore at `app/handy-ai-release.jks` + `keystore.properties` (gitignored — MUST be copied to the new machine to sign release builds; if missing, building signed releases is blocked).
 - **Releasing a new version**: bump BOTH `versionCode` (must increment) + `versionName` in `app/build.gradle.kts`. Play rejects duplicate versionCodes — if an upload is blocked mid-way, that versionCode is consumed; bump again.
 - **16 KB requirement is now HARD** (no "Proceed anyway"). Any native .so must be 16 KB-aligned. Check: `objdump -p <lib>.so | grep -A1 LOAD` -> must show align `2**14`. ML Kit 16.0.1 + Sentry 8.43.0 are compliant; older versions are not.

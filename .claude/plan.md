@@ -106,7 +106,7 @@
     - Launch post drafts in `playstore/launch-posts.md` (Twitter/HN/r-androidapps/r-alphaandbetausers/r-SideProject/IH).
   - Remaining manual: user publishes social posts, pulls signups from admin, bulk-pastes into Play Console Testers, emails testers the Play opt-in link.
   - Zero-touch tester flow shipped 2026-04-24: `handy-ai-beta@googlegroups.com` Google Group (Anyone-can-join policy) wired as the Play Console Closed Testing tester list. Change sent for review to Google (1 change, tester-config — usually auto-approves fast). Welcome email rewrites the primary CTA to "Join the tester group → open Play Store listing", keeping APK direct install as option 2. Result: signup → welcome email → click-join-group → install from Play Store with no user-intervention from us.
-  - Email infra pivot (2026-04-24): earlier welcome-email test to `welcometothebestplace@gmail.com` hit Resend's "cloudbot-ai.com domain not verified" wall (only the account-owner email could receive without domain verification). Fix: deleted unused myfeed.space from Resend's free-tier slot, added gethandyai.app as the new verified domain. DNS records (DKIM TXT `resend._domainkey`, SPF TXT on `send`) added to Namecheap; DNS-dig confirms live propagation. Also refactored signup to a dedicated `handy_beta_signups` table (earlier idempotency bug: unique-email constraint on shared waitlist_entries 500'd repeat signups). **Open issue:** Namecheap doesn't support MX records in Host Records — MX-for-`send` requires switching Mail Settings to Custom MX which would break the existing `hi@gethandyai.app` email forwarding. Testing whether Resend will verify with DKIM+SPF TXT alone.
+  - Email infra pivot (2026-04-24): earlier welcome-email test to the owner's second address hit Resend's "cloudbot-ai.com domain not verified" wall (only the account-owner email could receive without domain verification). Fix: deleted unused myfeed.space from Resend's free-tier slot, added gethandyai.app as the new verified domain. DNS records (DKIM TXT `resend._domainkey`, SPF TXT on `send`) added to Namecheap; DNS-dig confirms live propagation. Also refactored signup to a dedicated `handy_beta_signups` table (earlier idempotency bug: unique-email constraint on shared waitlist_entries 500'd repeat signups). **Open issue:** Namecheap doesn't support MX records in Host Records — MX-for-`send` requires switching Mail Settings to Custom MX which would break the existing `hi@gethandyai.app` email forwarding. Testing whether Resend will verify with DKIM+SPF TXT alone.
 - [ ] Run Closed Testing for 14 days with ≥12 testers before "Apply for Production" unlocks
 - [x] (Deadline Sept 2026) Register sideloaded `docs/HandyAI.apk` on Android developer verification page
   - Done 2026-04-24: added SHA-256 fingerprint `A7:C8:3E:33...61:9C` from `app/handy-ai-release.jks` via Play Console → Android developer verification → Handy AI (com.claudeagent.phone) → Add key. Status: "In review" (auto-verifies within ~24h). Google's Play Store re-signing key `DE:CD:3F:C2...E6:4A` pre-existed as "Verified" (auto-registered Apr 22). Both keys on file so the direct-install APK stays installable on certified Android devices past Sept 2026.
@@ -144,7 +144,7 @@
 
 **Previous "1 tester" panic was wrong** — I was querying the wrong table. The Play Console doesn't count `handy_beta_signups` (that's just the landing-page form). It counts members of the Google Groups listed as the tester source for the Closed Testing track.
 
-Verified via Play Console browser walkthrough (welcometothebestplace@gmail.com → Sumbli → Handy AI). Real numbers:
+Verified via Play Console browser walkthrough (the owner's Play login → Sumbli → Handy AI). Real numbers:
 
 - **App is published.** v1.5.1 (versionCode 10) live in Closed Testing alpha track since May 21 6:36 PM UTC, in 177 countries / regions. v1.4.1 still on Internal testing.
 - **12 testers opted in.** From two Google Groups: `handy-ai-beta@googlegroups.com` (organic) + `testers-community@googlegroups.com` (the $15 TestersCommunity paid service).
@@ -156,7 +156,7 @@ What this means:
 - The earlier outreach assets and panic about traffic are still **valuable** but **not the production-unlock blocker** — more testers in the next 4 days strengthens the Production review case but the 12-tester floor is already met. Lean on Twitter/r/Blind/newsletters for v1.5 audience-building, not as a tester-count emergency.
 
 Account / app identifiers (so future sessions don't burn time finding them):
-- Play Console account: `welcometothebestplace@gmail.com` → "Sumbli", developer account ID `6923776120794608074`
+- Play Console account: the owner's Play login (address and account ID are in a private note on the owner's Mac, `~/.agents/private/handy-ai-play-console.md`) → "Sumbli"
 - App ID: `4972553077583466059`, package `com.claudeagent.phone`
 - Tester opt-in URLs:
   - Android: `https://play.google.com/store/apps/details?id=com.claudeagent.phone`
@@ -164,7 +164,7 @@ Account / app identifiers (so future sessions don't burn time finding them):
 - Other Google accounts to NEVER confuse this with:
   - `fainir2006@gmail.com` → "Nir Fainshtein" dev account (CLOSED Feb 13 2024 for inactivity)
   - `fainir2006@gmail.com` → "Uniget" dev account (CLOSED Mar 14 2024 for inactivity)
-  - Account ID `6923776120794608074` is the live one — bookmark it.
+  - The live account ID is in that private note.
 
 Action plan for the next 4 days:
 1. **May 26 (~Tuesday)**: log in to Play Console, click "Apply for production" on the Handy AI dashboard. Answer Google's questionnaire about the closed test. Wait 1-7 days for production review.
@@ -369,7 +369,7 @@ I shipped v1.5.1 → v1.5.2 without ever launching the app post-install to tap t
 
 ## Phase 15: v1.5.3 LIVE — mic crash fixed for everyone [2026-06-01]
 
-CONFIRMED LIVE via real browser at the public Play Store listing (welcometothebestplace machine):
+CONFIRMED LIVE via real browser at the public Play Store listing (the owner's machine):
 - "What's new" now reads: "Bug fix: resolved a crash when tapping the microphone or send button on some devices. Wider device support and performance improvements." → that is the v1.5.3 (vc13) VIBRATE-permission fix + universal/16KB device-support work.
 - "Updated on May 30, 2026". Production review cleared; v1.5.3 supersedes the crashing v1.5.1 most users had.
 - The critical mic/send-tap crash is now resolved for all users automatically. No further release work pending.

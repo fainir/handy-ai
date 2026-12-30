@@ -15,7 +15,7 @@
 
 ## Step 1 — Upload v1.5.1 to Closed Testing (today, ≈ 4 min)
 
-1. Open https://play.google.com/console/u/1/developers/6923776120794608074/app/4972553077583466059/tracks/4700055656799940278
+1. Open https://play.google.com/console/u/1/developers/DEVELOPER_ID/app/4972553077583466059/tracks/4700055656799940278
 2. Click **Create new release**.
 3. Drag `~/Desktop/HandyAI-v1.5.1.aab` onto the upload zone.
 4. Wait ~30 s for upload. You'll see *App bundle → 10 (1.5.1) → API 30+ → Target SDK 35*.
@@ -57,7 +57,7 @@ Critical for the blind-user audience.
 
 ## Step 3 — ~May 23: Apply for Production
 
-1. Open https://play.google.com/console/u/1/developers/6923776120794608074/app/4972553077583466059/app-dashboard
+1. Open https://play.google.com/console/u/1/developers/DEVELOPER_ID/app/4972553077583466059/app-dashboard
 2. Confirm the line *"12 testers have currently been opted in for **14** days continuously"*.
 3. The **Apply for production** button enables. Click it.
 4. Paste the listing-v1.5.md content into the production-access form.
@@ -83,9 +83,9 @@ manage API keys.
 
 ## Quick reference URLs
 
-- Handy AI dashboard: https://play.google.com/console/u/1/developers/6923776120794608074/app/4972553077583466059/app-dashboard
-- Closed Testing track: https://play.google.com/console/u/1/developers/6923776120794608074/app/4972553077583466059/tracks/4700055656799940278
-- Main store listing: https://play.google.com/console/u/1/developers/6923776120794608074/app/4972553077583466059/main-store-listing
+- Handy AI dashboard: https://play.google.com/console/u/1/developers/DEVELOPER_ID/app/4972553077583466059/app-dashboard
+- Closed Testing track: https://play.google.com/console/u/1/developers/DEVELOPER_ID/app/4972553077583466059/tracks/4700055656799940278
+- Main store listing: https://play.google.com/console/u/1/developers/DEVELOPER_ID/app/4972553077583466059/main-store-listing
 - TestersCommunity app: https://www.testerscommunity.com/app-details/lkJAGIWzZ5dhLq6NYIAB
 - Landing page: https://gethandyai.app
 - Setup page (paired-laptop): https://gethandyai.app/setup.html
